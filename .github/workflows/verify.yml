@@ -18,13 +18,13 @@ jobs:
         run: |
           set -euo pipefail
           cd parts
-          echo "b45a3707720c9fecb841ee2bebf0bbd3219dafdda7d60a84f4ddd8a23e0ea453  Bottingham-SHA256.txt" | sha256sum -c -
+          echo "09aae7d8683d4b1759e45153dcab044c98ad4a8c8d7298f13beb296633f07447  Bottingham-SHA256.txt" | sha256sum -c -
           for name in Bottingham-Setup.exe Bottingham-Uninstall.exe Bottingham-Mac-Uninstall.zip Bottingham-Mac-arm64.zip Bottingham-Mac-x64.zip; do
             cat "$name".part* > "$name"
           done
           sha256sum -c Bottingham-SHA256.txt
           test "$(gh release view v1.6.3 -R "$GITHUB_REPOSITORY" --json isDraft -q .isDraft)" = true
-          gh release upload v1.6.3 -R "$GITHUB_REPOSITORY" Bottingham-Setup.exe Bottingham-Uninstall.exe Bottingham-Mac-Uninstall.zip Bottingham-Mac-arm64.zip Bottingham-Mac-x64.zip Bottingham-SHA256.txt
+          gh release upload v1.6.3 --clobber -R "$GITHUB_REPOSITORY" Bottingham-Setup.exe Bottingham-Uninstall.exe Bottingham-Mac-Uninstall.zip Bottingham-Mac-arm64.zip Bottingham-Mac-x64.zip Bottingham-SHA256.txt
 
   windows:
     runs-on: windows-latest
@@ -39,7 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           cd parts
-          echo "b45a3707720c9fecb841ee2bebf0bbd3219dafdda7d60a84f4ddd8a23e0ea453  Bottingham-SHA256.txt" | sha256sum -c -
+          echo "09aae7d8683d4b1759e45153dcab044c98ad4a8c8d7298f13beb296633f07447  Bottingham-SHA256.txt" | sha256sum -c -
           for name in Bottingham-Setup.exe Bottingham-Uninstall.exe; do
             cat "$name".part* > "$name"
           done

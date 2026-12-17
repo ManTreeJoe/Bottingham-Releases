@@ -1,0 +1,3 @@
+d13888c5ea9eb3ccbe9c7eb1a5968007baa890fab886f6e9a4a37e090fcd90ff  Bottingham-Setup.exe
+948797043ddd23fc08a0592c13ccc727e80ad1b161f15de10621d6b0c58891d3  Bottingham-Mac-arm64.zip
+70007cf168a7744f0630a33a8972998c1bfe2b2d0f50db981fc3cf98f3e3844e  Bottingham-Mac-x64.zip
